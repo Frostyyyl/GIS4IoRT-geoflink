@@ -29,6 +29,7 @@ public abstract class SpatialObject extends Object implements Serializable {
     public String objID;
     //TODO: Assign timestamp
     public long timeStampMillisec;
+    public long t1;
 
     public SpatialObject() {}
 

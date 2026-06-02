@@ -10,28 +10,25 @@ public class JsonToPointMapper implements MapFunction<String, Point> {
 
     private final UniformGrid uGrid;
     private final String idPath;
-    private final String timestampPath;
-    private final String nanosecondPath;
+    private final String t0Path;
+    private final String t1Path;
     private final String latPath;
     private final String lonPath;
-    private final boolean isTimeInSeconds;
 
     private transient ObjectMapper objectMapper;
 
     public JsonToPointMapper(UniformGrid uGrid,
                              String idPath,
-                             String timestampPath,
-                             String nanosecondPath,
+                             String t0Path,
+                             String t1Path,
                              String latPath,
-                             String lonPath,
-                             boolean isTimeInSeconds) {
+                             String lonPath) {
         this.uGrid = uGrid;
         this.idPath = idPath;
-        this.timestampPath = timestampPath;
-        this.nanosecondPath = nanosecondPath;
+        this.t0Path = t0Path;
+        this.t1Path = t1Path;
         this.latPath = latPath;
         this.lonPath = lonPath;
-        this.isTimeInSeconds = isTimeInSeconds;
     }
 
     @Override
@@ -63,7 +60,8 @@ public class JsonToPointMapper implements MapFunction<String, Point> {
 
             JsonNode latNode = root.at(latPath);
             JsonNode lonNode = root.at(lonPath);
-            JsonNode timeNode = root.at(timestampPath);
+            JsonNode t0Node = root.at(t0Path);
+            JsonNode t1Node = root.at(t1Path);
 
             if (latNode.isMissingNode() || lonNode.isMissingNode()) {
                 System.err.println("MISSING COORDS in: " + jsonString);
@@ -73,23 +71,15 @@ public class JsonToPointMapper implements MapFunction<String, Point> {
             double lat = latNode.asDouble();
             double lon = lonNode.asDouble();
 
-            long timestamp;
-            if (timeNode.isMissingNode()) {
-                timestamp = System.currentTimeMillis();
-            } else {
-                long rawTime = timeNode.asLong();
-                timestamp = isTimeInSeconds ? rawTime * 1000 : rawTime;
-
-                if (nanosecondPath != null) {
-                    JsonNode nanoNode = root.at(nanosecondPath);
-                    if (!nanoNode.isMissingNode()) {
-                        long nanos = nanoNode.asLong();
-                        timestamp += (nanos / 1_000_000);
-                    }
-                }
+            if (t0Node.isMissingNode() || t1Node.isMissingNode()) {
+                System.err.println("MISSING TIMESTAMPS in: " + jsonString);
+                return null;
             }
 
-            return new Point(id, lon, lat, timestamp, uGrid);
+            long t0Nanos = t0Node.asLong();
+            long t1Nanos = t1Node.asLong();
+
+            return new Point(id, lon, lat, t0Nanos, t1Nanos, uGrid);
 
         } catch (Exception e) {
             System.err.println("JSON PARSE ERROR: " + jsonString);

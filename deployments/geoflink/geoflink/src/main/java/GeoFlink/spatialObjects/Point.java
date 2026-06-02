@@ -88,6 +88,18 @@ public class Point extends SpatialObject implements Serializable {
         this.ingestionTime = date.getTime();
     }
 
+    public Point(String objID, double x, double y, long timeStampMillisec, long t1, UniformGrid uGrid) {
+        Date date = new Date();
+        GeometryFactory geofact = new GeometryFactory();
+        //create geotools point object
+        point = geofact.createPoint(new Coordinate(x, y));
+        this.objID = objID;
+        this.timeStampMillisec = timeStampMillisec;
+        this.t1 = t1;
+        this.gridID = HelperClass.assignGridCellID(point.getCoordinate(), uGrid);
+        this.ingestionTime = date.getTime();
+    }
+
     public Point(String objID, double x, double y, long timeStampMillisec, UniformGrid uGrid) {
         Date date = new Date();
         GeometryFactory geofact = new GeometryFactory();
@@ -127,7 +139,7 @@ public class Point extends SpatialObject implements Serializable {
     // To print the point coordinates
     @Override
     public String toString() {
-        return "[ObjID: " + this.objID + ", " + point.getX() + ", " + point.getY() + ", " + this.gridID + ", " + this.timeStampMillisec  + ", " + this.ingestionTime + "]";
+        return "[ObjID: " + this.objID + ", " + point.getX() + ", " + point.getY() + ", " + this.gridID + ", " + this.timeStampMillisec + ", " + this.t1  + ", " + this.ingestionTime + "]";
         // For DEIM App
         // return "[eventID " + this.eventID + ", deviceID: " + this.deviceID + ", userID " + this.userID + ", " + this.timeStampMillisec + "]";
     }

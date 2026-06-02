@@ -25,6 +25,7 @@ public class AssignedPoint extends Point {
 
         this.objID = p.objID;
         this.timeStampMillisec = p.timeStampMillisec;
+        this.t1 = p.t1;
 
         this.assignedZoneIDs = assignedZoneIDs != null ? assignedZoneIDs : new ArrayList<>();
     }

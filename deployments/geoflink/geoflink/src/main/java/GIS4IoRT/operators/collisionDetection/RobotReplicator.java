@@ -34,7 +34,7 @@ public class RobotReplicator implements FlatMapFunction<Point, Point> {
         }
 
         for (String cellId : targetCells) {
-            Point clone = new Point(original.objID, original.point.getX(), original.point.getY(), original.timeStampMillisec, grid);
+            Point clone = new Point(original.objID, original.point.getX(), original.point.getY(), original.timeStampMillisec, original.t1, grid);
             clone.gridID = cellId;
             out.collect(clone);
         }

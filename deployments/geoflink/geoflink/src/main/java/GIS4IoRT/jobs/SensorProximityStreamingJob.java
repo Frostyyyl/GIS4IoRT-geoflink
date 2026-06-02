@@ -116,12 +116,11 @@ public class SensorProximityStreamingJob implements Serializable {
         DataStream<Point> spatialPointStream = geoInputStream
                 .map(new JsonToPointMapper(
                         uGrid,
-                        "/id",
-                        "/ts",
                         null,
-                        "/lat",
-                        "/lon",
-                        false
+                        "/_ts/t0_ns",
+                        "/_ts/t1_ns",
+                        "/latitude",
+                        "/longitude"
                 ))
                 .filter(p -> p != null)
                 .name("JSON-Deserializer");

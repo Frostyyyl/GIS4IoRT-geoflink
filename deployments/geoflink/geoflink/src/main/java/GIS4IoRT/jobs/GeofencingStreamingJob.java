@@ -139,11 +139,10 @@ public class GeofencingStreamingJob implements Serializable {
                     return new JsonToPointMapper(
                         uGrid,
                         null,
-                        "/header/stamp/sec",
-                        "/header/stamp/nanosec",
+                        "/_ts/t0_ns",
+                        "/_ts/t1_ns",
                         "/latitude",
-                        "/longitude",
-                        true
+                        "/longitude"
                     ).map(key, value);
                 })
                 .filter(p -> p != null)
@@ -216,9 +215,10 @@ public class GeofencingStreamingJob implements Serializable {
                            : "NONE";
 
                    return String.format(Locale.US,
-                           "{\"type\":\"geofence\",\"robot\":\"%s\",\"ts_0\":%d,\"lat\":%s,\"lon\":%s,\"msg\":\"OUTSIDE\",\"zones\":\"%s\"}",
+                           "{\"type\":\"geofence\",\"robot\":\"%s\",\"ts_0\":%d,\"ts_1\":%d,\"lat\":%s,\"lon\":%s,\"msg\":\"OUTSIDE\",\"zones\":\"%s\"}",
                            ap.objID,
                            ap.timeStampMillisec,
+                           ap.t1,
                            ap.point.getY(),
                            ap.point.getX(),
                            zonesStr

@@ -63,8 +63,8 @@ class DataCollector(threading.Thread):
                 for tp, messages in msg_pack.items():
                     for msg in messages:
                         record = msg.value
-                        record['ts_2'] = msg.timestamp
-                        record['ts_3'] = int(time.time() * 1000)
+                        record['ts_2'] = msg.timestamp * 1_000_000
+                        record['ts_3'] = time.time_ns()
                         self.collected_data.append(record)
 
             consumer.close()

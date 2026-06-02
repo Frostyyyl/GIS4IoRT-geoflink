@@ -107,7 +107,14 @@ public class CollisionDetectionStreamingJob implements Serializable {
 
         // JSON Deserialization -> Point
         DataStream<Point> spatialPointStream = geoInputStream
-                .map(new JsonToPointMapper(uGrid, "/id", "/ts", null, "/lat", "/lon", false))
+                .map(new JsonToPointMapper(
+                        uGrid,
+                        null,
+                        "/_ts/t0_ns",
+                        "/_ts/t1_ns",
+                        "/latitude",
+                        "/longitude"
+                ))
                 .filter(Objects::nonNull)
                 .name("JSON-Deserializer");
 

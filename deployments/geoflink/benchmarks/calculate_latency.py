@@ -24,7 +24,7 @@ def compute_latency_stats(data):
             if ts is None or ts_received is None:
                 continue
 
-            latency = ts_received - ts
+            latency = (ts_received - ts) / 1_000_000
             latencies.append(latency)
 
         except Exception:
