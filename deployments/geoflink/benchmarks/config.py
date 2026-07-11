@@ -36,7 +36,7 @@ TEMPLATE_GEOFENCE = {
 
 # --- SCENARIO DEFINITIONS ---
 
-NUM_ROBOTS = 10
+NUM_ROBOTS = 1
 
 ROBOTS = [f"robot_{i}" for i in range(1, NUM_ROBOTS + 1)]
 

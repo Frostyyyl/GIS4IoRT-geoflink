@@ -73,7 +73,7 @@ public class JsonToPointMapper implements MapFunction<String, Point> {
 
             if (t0Node.isMissingNode() || t1Node.isMissingNode()) {
                 System.err.println("MISSING TIMESTAMPS in: " + jsonString);
-                return null;
+                return new Point(id, lon, lat, 0, 0, uGrid);
             }
 
             long t0Nanos = t0Node.asLong();
